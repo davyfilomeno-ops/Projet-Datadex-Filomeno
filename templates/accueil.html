@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Datadex permet de découvrir les prochains lancements spatiaux et leurs missions.">
+    <title>Datadex — Suivez les lancements spatiaux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/page-accueil.css">
+    <script src="/assets/recherche.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#accueil" aria-label="Datadex, retour à l'accueil">
+            <span class="brand__symbol" aria-hidden="true">D</span>
+            <span>DATADEX</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a class="main-nav__link main-nav__link--active" href="#accueil">Accueil</a>
+            <a class="main-nav__link" href="#lancements">Lancements</a>
+            <a class="main-nav__link" href="#mission">Le projet</a>
+        </nav>
+
+        <a class="header-cta" href="#lancements">Explorer</a>
+    </header>
+
+    <main>
+        <section class="hero" id="accueil">
+            <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+            <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+
+            <div class="hero__content">
+                <p class="eyebrow"><span></span> Centre de suivi spatial</p>
+                <h1>Le prochain décollage<br><em>commence ici.</em></h1>
+                <p class="hero__intro">
+                    Découvre les missions à venir, leurs fusées et leurs destinations.
+                    Toutes les informations essentielles réunies dans une expérience claire.
+                </p>
+
+                <form class="search-form" id="search-form" role="search" aria-label="Rechercher un lancement">
+                    <label class="sr-only" for="search-input">Nom d’une fusée, mission ou opérateur</label>
+                    <span class="search-form__icon" aria-hidden="true"></span>
+                    <input
+                        id="search-input"
+                        name="search"
+                        type="search"
+                        minlength="2"
+                        autocomplete="off"
+                        placeholder="Falcon 9, Ariane 6, SpaceX…"
+                        required
+                    >
+                    <button type="submit">Rechercher <span aria-hidden="true">↗</span></button>
+                </form>
+                <p class="search-hint">Recherche par fusée, mission, opérateur ou lieu de lancement.</p>
+
+                <div class="hero__actions">
+                    <a class="button button--primary" href="#lancements">
+                        Voir les lancements
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="button button--ghost" href="#mission">Découvrir Datadex</a>
+                </div>
+
+                <dl class="hero__stats" aria-label="Fonctionnalités disponibles">
+                    <div>
+                        <dt>01</dt>
+                        <dd>Données de mission</dd>
+                    </div>
+                    <div>
+                        <dt>02</dt>
+                        <dd>Statut du lancement</dd>
+                    </div>
+                    <div>
+                        <dt>03</dt>
+                        <dd>Accès au direct</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="hero__visual" aria-hidden="true">
+                <div class="orbit orbit--outer">
+                    <span class="satellite"></span>
+                </div>
+                <div class="orbit orbit--inner"></div>
+                <div class="planet">
+                    <span class="planet__shine"></span>
+                </div>
+                <div class="visual-label visual-label--top">
+                    <span class="visual-label__dot"></span>
+                    Données actualisées
+                </div>
+                <div class="visual-label visual-label--bottom">
+                    <small>ORBITAL DATA</small>
+                    <strong>Mission control</strong>
+                </div>
+            </div>
+
+            <a class="scroll-hint" href="#lancements" aria-label="Descendre vers les lancements">
+                <span></span>
+                Défiler
+            </a>
+        </section>
+
+        <section class="search-results" id="resultats-recherche" aria-labelledby="search-results-title" hidden>
+            <div class="search-results__heading">
+                <div>
+                    <p class="eyebrow"><span></span> Résultats de recherche</p>
+                    <h2 id="search-results-title">Lancements trouvés</h2>
+                </div>
+                <button class="search-results__close" id="search-results-close" type="button">
+                    Fermer <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+            <div class="search-results__grid" id="search-results-grid"></div>
+        </section>
+
+        <section class="launches" id="lancements">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span></span> Aperçu des données</p>
+                    <h2>Une mission.<br><em>Tous les détails.</em></h2>
+                </div>
+                <p>
+                    La page est prête à recevoir les prochains lancements récupérés par
+                    l’API Launch Library 2 de ton projet Go.
+                </p>
+            </div>
+
+            <article class="mission-card">
+                <div class="mission-card__index">01</div>
+                <div class="mission-card__body">
+                    <span class="status"><span></span> Exemple de donnée locale</span>
+                    <p class="mission-card__operator">SPACEX · FALCON 9 BLOCK 5</p>
+                    <h3>OneWeb 21</h3>
+                    <p>
+                        Mission de communication en orbite polaire. Cette fiche reprend
+                        l’exemple actuellement présent dans <code>json.json</code>.
+                    </p>
+                </div>
+                <dl class="mission-card__details">
+                    <div>
+                        <dt>Base</dt>
+                        <dd>Vandenberg SFB</dd>
+                    </div>
+                    <div>
+                        <dt>Orbite</dt>
+                        <dd>Polar Orbit</dd>
+                    </div>
+                    <div>
+                        <dt>Opérateur</dt>
+                        <dd>SpaceX</dd>
+                    </div>
+                </dl>
+                <a class="round-link" href="#mission" aria-label="En savoir plus sur les fiches mission">↗</a>
+            </article>
+        </section>
+
+        <section class="about" id="mission">
+            <p class="about__number">/ DATADEX 2026</p>
+            <div>
+                <p class="eyebrow"><span></span> Le projet</p>
+                <h2>L’espace, rendu<br><em>plus lisible.</em></h2>
+            </div>
+            <p class="about__text">
+                Datadex transforme les données techniques des lancements en fiches simples :
+                mission, fusée, opérateur, lieu, statut et lien vers la diffusion en direct.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand" href="#accueil">
+            <span class="brand__symbol" aria-hidden="true">D</span>
+            <span>DATADEX</span>
+        </a>
+        <p>Données spatiales propulsées par Launch Library 2.</p>
+        <a href="#accueil">Retour en haut ↑</a>
+    </footer>
+</body>
+</html>

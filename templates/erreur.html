@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Code}} — {{.Titre}} | Datadex</title>
+    <link rel="stylesheet" href="/assets/page-accueil.css">
+</head>
+<body class="error-page">
+    <main class="error-page__content">
+        <a class="brand" href="/" aria-label="Retour à l'accueil de Datadex">
+            <span class="brand__symbol" aria-hidden="true">D</span>
+            <span>DATADEX</span>
+        </a>
+        <p class="error-page__code">{{.Code}}</p>
+        <h1>{{.Titre}}</h1>
+        <p>{{.Message}}</p>
+        <a class="button button--primary" href="/">Retour à l'accueil <span aria-hidden="true">↗</span></a>
+    </main>
+</body>
+</html>
